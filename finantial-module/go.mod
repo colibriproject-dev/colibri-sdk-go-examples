@@ -3,7 +3,7 @@ module github.com/colibriproject-dev/colibri-sdk-go-examples/finantial-module
 go 1.27.0
 
 require (
-	github.com/colibriproject-dev/colibri-sdk-go v0.2.9-0.20261230163408-8e814a518080
+	github.com/colibriproject-dev/colibri-sdk-go v0.2.9
 	go.uber.org/mock v0.6.0
 )
 

@@ -115,8 +115,8 @@ github.com/client9/misspell v0.3.4/go.mod h1:qj6jICC3Q7zFZvVWo7KLAzC3yx5G7kyvSDk
 github.com/cncf/udpa/go v0.0.0-20191209042840-269d4d468f6f/go.mod h1:M8M6+tZqaGXZJjfX53e64911xZQV5JYwmTeXPW+k8Sc=
 github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2 h1:aBangftG7EVZoUb69Os8IaYg++6uMOdKK83QtkkvJik=
 github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2/go.mod h1:qwXFYgsP6T7XnJtbKlf1HP8AjxZZyzxMmc+Lq5GjlU4=
-github.com/colibriproject-dev/colibri-sdk-go v0.2.9-0.20261230163408-8e814a518080 h1:hCPiGbObbNNiIH4dIjGKPVrvAuKRZeWjZUquySCviSw=
-github.com/colibriproject-dev/colibri-sdk-go v0.2.9-0.20261230163408-8e814a518080/go.mod h1:+UKY3oYoObTLJ5ZZ6Xav7ZiiXBwntjKG17Y2Hq61Fog=
+github.com/colibriproject-dev/colibri-sdk-go v0.2.9 h1:/hyqxscYXC8jwk2BkQHEz8FVOXLU+yo2b8Q7ZzzaAEg=
+github.com/colibriproject-dev/colibri-sdk-go v0.2.9/go.mod h1:+UKY3oYoObTLJ5ZZ6Xav7ZiiXBwntjKG17Y2Hq61Fog=
 github.com/containerd/errdefs v1.0.0 h1:tg5yIfIlQIrxYtu9ajqY42W3lpS19XqdxRQeEwYG8PI=
 github.com/containerd/errdefs v1.0.0/go.mod h1:+YBYIdtsnF4Iw6nWZhJcqGSg/dwvV7tyJ/kCkyJ2k+M=
 github.com/containerd/errdefs/pkg v0.3.0 h1:9IKJ06FvyNlexW690DXuQNx2KA2cUJXx151Xdx3ZPPE=
