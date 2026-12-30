@@ -16,10 +16,8 @@ processors:
   batch:
   filter:
     metrics:
-      exclude:
-        match_type: strict
-        metric_names:
-          - queueSize
+      metric:
+        - name == "queueSize"
 
 exporters:
   debug:

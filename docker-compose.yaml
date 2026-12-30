@@ -41,8 +41,8 @@ services:
       - dev
     logging: *logging
 
-  # Dashboards e regras de alerta vêm do colibri-sdk-go, clonado ao lado deste repositório
-  # (o mesmo exigido pelo replace dos go.mod). COLIBRI_SDK_PATH aponta para outro local.
+  # Dashboards e regras de alerta vêm do colibri-sdk-go, clonado ao lado deste repositório.
+  # COLIBRI_SDK_PATH aponta para outro local.
   prometheus:
     image: prom/prometheus:v3.14.0
     command:
