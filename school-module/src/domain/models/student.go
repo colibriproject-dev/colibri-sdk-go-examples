@@ -2,9 +2,9 @@ package models
 
 import (
 	"time"
+	"uuid"
 
 	"github.com/colibriproject-dev/colibri-sdk-go/pkg/base/types"
-	"github.com/google/uuid"
 )
 
 type Student struct {

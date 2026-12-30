@@ -3,12 +3,12 @@ package producers
 import (
 	"testing"
 	"time"
+	"uuid"
 
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/domain/enums"
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/domain/models"
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/infra/producers"
 	"github.com/colibriproject-dev/colibri-sdk-go/pkg/messaging"
-	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -21,7 +21,8 @@ func TestEnrollmentCreatedProducer_Send(t *testing.T) {
 				ID: uuid.New(),
 			},
 			Course: models.EnrollmentCreatedCourse{
-				ID: uuid.New(),
+				ID:    uuid.New(),
+				Value: 300,
 			},
 			Installments: uint8(1),
 			Status:       enums.ADIMPLENTE,

@@ -3,11 +3,11 @@ package repositories
 import (
 	"testing"
 	"time"
+	"uuid"
 
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/domain/models"
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/infra/repositories"
 	"github.com/colibriproject-dev/colibri-sdk-go/pkg/base/types"
-	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 )
 

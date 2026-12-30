@@ -2,9 +2,9 @@ package models
 
 import (
 	"time"
+	"uuid"
 
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/finantial-module/src/domain/enums"
-	"github.com/google/uuid"
 )
 
 type Account struct {

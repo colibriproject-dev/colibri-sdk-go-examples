@@ -4,11 +4,11 @@ package repositories
 import (
 	"context"
 	"time"
+	"uuid"
 
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/domain/models"
 	"github.com/colibriproject-dev/colibri-sdk-go/pkg/database/cacheDB"
 	"github.com/colibriproject-dev/colibri-sdk-go/pkg/database/sqlDB"
-	"github.com/google/uuid"
 )
 
 const (

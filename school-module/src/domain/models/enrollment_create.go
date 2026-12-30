@@ -1,8 +1,9 @@
 package models
 
 import (
+	"uuid"
+
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/domain/enums"
-	"github.com/google/uuid"
 )
 
 type EnrollmentCreate struct {

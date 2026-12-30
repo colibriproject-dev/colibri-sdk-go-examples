@@ -1,12 +1,13 @@
 package controllers
 
 import (
+	"errors"
 	"net/http"
+	"uuid"
 
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/finantial-module/src/domain/models"
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/finantial-module/src/domain/usecases"
 	"github.com/colibriproject-dev/colibri-sdk-go/pkg/web/restserver"
-	"github.com/google/uuid"
 )
 
 type InvoiceController struct {
@@ -74,6 +75,11 @@ func (p *InvoiceController) PatchPaymentDate(ctx restserver.WebContext) {
 	var body models.Invoice
 	if err := ctx.DecodeBody(&body); err != nil {
 		ctx.ErrorResponse(http.StatusUnprocessableEntity, err)
+		return
+	}
+
+	if !body.PaidAt.Valid {
+		ctx.ErrorResponse(http.StatusUnprocessableEntity, errors.New("campo paidAt é requerido"))
 		return
 	}
 

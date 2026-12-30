@@ -5,9 +5,9 @@ import (
 	"context"
 	"fmt"
 	"mime/multipart"
+	"uuid"
 
 	"github.com/colibriproject-dev/colibri-sdk-go/pkg/storage"
-	"github.com/google/uuid"
 )
 
 type IDocumentStorage interface {

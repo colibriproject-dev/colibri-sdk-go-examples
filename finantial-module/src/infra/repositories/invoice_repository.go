@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"strings"
 	"time"
+	"uuid"
 
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/finantial-module/src/domain/models"
 	"github.com/colibriproject-dev/colibri-sdk-go/pkg/database/sqlDB"
-	"github.com/google/uuid"
 )
 
 type InvoiceRepository interface {
@@ -72,21 +72,20 @@ func (r *InvoiceDBRepository) BulkInsert(ctx context.Context, invoices []models.
 }
 
 func (r *InvoiceDBRepository) UpdatePaymentDate(ctx context.Context, invoice *models.Invoice) error {
-	const query = `UPDATE invoices SET due_date=$2 WHERE id=$1`
+	const query = `UPDATE invoices SET paid_at = $2 WHERE id = $1`
 
-	return sqlDB.NewStatement(ctx, query, invoice.ID, invoice.DueDate).Execute()
+	return sqlDB.NewStatement(ctx, query, invoice.ID, invoice.PaidAt).Execute()
 }
 
 func (r *InvoiceDBRepository) FindAllOverdueInvoices(ctx context.Context) ([]models.OverdueInvoices, error) {
 	const query = `
 		SELECT
-			a.student_id,
-			a.course_id,
+			a.id, a.student_id, a.course_id, a.installments, a.value, a.status, a.created_at,
 			COUNT(i.id) AS TOTAL
 		FROM invoices i
 		INNER JOIN accounts a ON i.account_id = a.id AND a.status = 'ADIMPLENTE'
-		WHERE i.due_date < CURRENT_DATE
-		GROUP BY a.student_id, a.course_id
+		WHERE i.due_date < CURRENT_DATE AND i.paid_at IS NULL
+		GROUP BY a.id
 		HAVING COUNT(i.id) > 0`
 
 	return sqlDB.NewQuery[models.OverdueInvoices](ctx, query).Many()
@@ -98,7 +97,7 @@ func (r *InvoiceDBRepository) FindTotalOverdueInvoicesByAccount(ctx context.Cont
 			COUNT(i.id) AS TOTAL
 		FROM invoices i
 		INNER JOIN accounts a ON i.account_id = a.id AND a.id = $1
-		WHERE i.due_date < CURRENT_DATE`
+		WHERE i.due_date < CURRENT_DATE AND i.paid_at IS NULL`
 
-	return sqlDB.NewQuery[uint64](ctx, query).One()
+	return sqlDB.NewQuery[uint64](ctx, query, id).One()
 }
