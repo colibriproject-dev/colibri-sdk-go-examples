@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"os"
 	"time"
+	"uuid"
 
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/domain/exceptions"
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/domain/models"
@@ -14,7 +15,6 @@ import (
 	"github.com/colibriproject-dev/colibri-sdk-go/pkg/base/logging"
 	"github.com/colibriproject-dev/colibri-sdk-go/pkg/base/monitoring"
 	"github.com/colibriproject-dev/colibri-sdk-go/pkg/web/restclient"
-	"github.com/google/uuid"
 )
 
 const (

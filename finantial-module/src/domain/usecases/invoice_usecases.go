@@ -5,12 +5,13 @@ import (
 	"context"
 	"errors"
 	"time"
+	"uuid"
 
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/finantial-module/src/domain/enums"
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/finantial-module/src/domain/models"
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/finantial-module/src/infra/producers"
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/finantial-module/src/infra/repositories"
-	"github.com/google/uuid"
+	"github.com/colibriproject-dev/colibri-sdk-go/pkg/base/types"
 )
 
 type InvoiceUsecases interface {
@@ -61,13 +62,9 @@ func (u *InvoiceUsecase) ProcessAllOverdueInvoices(ctx context.Context) error {
 		return err
 	}
 
-	for _, invoice := range result {
-		account := &models.Account{
-			StudentID:    invoice.StudentID,
-			CourseID:     invoice.CourseID,
-			Installments: invoice.Installments,
-			Status:       enums.INADIMPLENTE,
-		}
+	for _, overdue := range result {
+		account := &overdue.Account
+		account.Status = enums.INADIMPLENTE
 
 		u.AccountRepository.UpdateStatus(ctx, account)
 		u.AccountProducer.StatusUpdated(ctx, account)
@@ -82,17 +79,20 @@ func (u *InvoiceUsecase) UpdatePaymentDate(ctx context.Context, id uuid.UUID, pa
 		return err
 	}
 
-	if invoice.ID == uuid.Nil {
+	if invoice == nil {
 		return errors.New("parcela não encontrada")
 	}
 
-	invoice.PaidAt.Time = paymentDate
+	invoice.PaidAt = types.NullDateTime{Time: paymentDate, Valid: true}
 	if err := u.InvoiceRepository.UpdatePaymentDate(ctx, invoice); err != nil {
 		return err
 	}
 
 	if invoice.Account.Status == enums.INADIMPLENTE {
-		total, _ := u.InvoiceRepository.FindTotalOverdueInvoicesByAccount(ctx, invoice.Account.ID)
+		total, err := u.InvoiceRepository.FindTotalOverdueInvoicesByAccount(ctx, invoice.Account.ID)
+		if err != nil {
+			return err
+		}
 
 		if *total == 0 {
 			invoice.Account.Status = enums.ADIMPLENTE

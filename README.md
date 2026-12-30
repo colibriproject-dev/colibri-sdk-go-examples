@@ -93,8 +93,8 @@ make stats
 Os dashboards e as regras de alerta são os do
 [`colibri-sdk-go/observability`](https://github.com/colibriproject-dev/colibri-sdk-go/tree/master/observability),
 montados direto do clone do SDK. Por isso o `colibri-sdk-go` precisa estar ao lado deste
-repositório (`../colibri-sdk-go`), que é o mesmo caminho do `replace` nos `go.mod`. Para usar
-outro caminho:
+repositório (`../colibri-sdk-go`). Os módulos não dependem desse clone: usam a versão do SDK
+fixada nos `go.mod`. Para usar outro caminho:
 
 ```bash
 COLIBRI_SDK_PATH=/caminho/para/colibri-sdk-go make start

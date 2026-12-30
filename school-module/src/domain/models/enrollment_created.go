@@ -2,9 +2,9 @@ package models
 
 import (
 	"time"
+	"uuid"
 
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/domain/enums"
-	"github.com/google/uuid"
 )
 
 type EnrollmentCreatedStudent struct {
@@ -12,7 +12,8 @@ type EnrollmentCreatedStudent struct {
 }
 
 type EnrollmentCreatedCourse struct {
-	ID uuid.UUID `json:"id"`
+	ID    uuid.UUID `json:"id"`
+	Value float64   `json:"value"`
 }
 
 type EnrollmentCreated struct {

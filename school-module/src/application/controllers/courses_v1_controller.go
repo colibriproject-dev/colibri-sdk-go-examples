@@ -2,12 +2,12 @@ package controllers
 
 import (
 	"net/http"
+	"uuid"
 
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/domain/exceptions"
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/domain/models"
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/domain/usecases"
 	"github.com/colibriproject-dev/colibri-sdk-go/pkg/web/restserver"
-	"github.com/google/uuid"
 )
 
 type CoursesV1Controller struct {

@@ -31,7 +31,7 @@ init: mock doc update-module
 	cp .env_example .env
 
 install-go-linux:
-	sudo snap install go --channel=1.24/stable --classic
+	sudo snap install go --channel=1.27/stable --classic
 	echo 'export GOPATH="$$HOME/go"' >>~/.profile
 	echo 'export PATH="$$PATH:$$GOPATH/bin"' >>~/.profile
 	echo 'export PATH="$$PATH:$$GOPATH/bin:/usr/local/go/bin"' >>~/.profile

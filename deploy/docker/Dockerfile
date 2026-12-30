@@ -10,7 +10,7 @@
 #
 # O contexto de build é a raiz do repositório.
 
-ARG GO_VERSION=1.26
+ARG GO_VERSION=1.27
 
 FROM golang:${GO_VERSION}-alpine AS builder
 

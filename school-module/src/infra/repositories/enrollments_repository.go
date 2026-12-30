@@ -3,11 +3,11 @@ package repositories
 
 import (
 	"context"
+	"uuid"
 
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/domain/models"
 	"github.com/colibriproject-dev/colibri-sdk-go/pkg/base/types"
 	"github.com/colibriproject-dev/colibri-sdk-go/pkg/database/sqlDB"
-	"github.com/google/uuid"
 )
 
 const (
@@ -38,7 +38,10 @@ const (
 	insertEnrollmentQuery = `
 		INSERT INTO enrollments(student_id, course_id, installments, status)
 		VALUES ($1, $2, $3, $4)
-		RETURNING student_id, course_id, installments, status, created_at`
+		RETURNING
+			student_id,
+			course_id, (SELECT c.value FROM courses c WHERE c.id = enrollments.course_id),
+			installments, status, created_at`
 
 	deleteEnrollmentQuery       = `DELETE FROM enrollments WHERE student_id = $1 AND course_id = $2`
 	updateEnrollmentStatusQuery = `UPDATE enrollments SET status = $3 WHERE student_id = $1 AND course_id = $2`

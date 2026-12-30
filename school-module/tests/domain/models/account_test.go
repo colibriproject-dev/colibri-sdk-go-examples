@@ -3,10 +3,10 @@ package models
 import (
 	"testing"
 	"time"
+	"uuid"
 
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/domain/enums"
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/domain/models"
-	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 )
 

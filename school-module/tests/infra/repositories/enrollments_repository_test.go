@@ -93,7 +93,7 @@ func TestEnrollmentRepository_Insert(t *testing.T) {
 	t.Run("Should insert and return enrollment when not exists into enrollments table", func(t *testing.T) {
 		expected := &models.EnrollmentCreated{
 			Student:      models.EnrollmentCreatedStudent{ID: enrollmentMockData[0].Student.ID},
-			Course:       models.EnrollmentCreatedCourse{ID: enrollmentMockData[1].Course.ID},
+			Course:       models.EnrollmentCreatedCourse{ID: enrollmentMockData[1].Course.ID, Value: enrollmentMockData[1].Course.Value},
 			Installments: 10,
 			Status:       enums.ADIMPLENTE,
 		}
@@ -110,6 +110,8 @@ func TestEnrollmentRepository_Insert(t *testing.T) {
 		assert.NotNil(t, result)
 		assert.EqualValues(t, expected.Student.ID, result.Student.ID)
 		assert.EqualValues(t, expected.Course.ID, result.Course.ID)
+		assert.NotZero(t, result.Course.Value)
+		assert.EqualValues(t, expected.Course.Value, result.Course.Value)
 		assert.EqualValues(t, expected.Installments, result.Installments)
 		assert.EqualValues(t, expected.Status, result.Status)
 		assert.NotEmpty(t, result.CreatedAt)

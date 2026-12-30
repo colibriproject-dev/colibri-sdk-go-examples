@@ -3,19 +3,19 @@ package models
 import (
 	"fmt"
 	"time"
+	"uuid"
 
 	"github.com/colibriproject-dev/colibri-sdk-go/pkg/base/types"
-	"github.com/google/uuid"
 )
 
 type Invoice struct {
-	ID          uuid.UUID         `json:"id"`
-	Account     Account           `json:"account"`
-	Installment uint8             `json:"installment"`
-	DueDate     time.Time         `json:"dueDate"`
-	Value       float64           `json:"value"`
-	CreatedAt   time.Time         `json:"createdAt"`
-	PaidAt      types.NullIsoTime `json:"paidAt"`
+	ID          uuid.UUID          `json:"id"`
+	Account     Account            `json:"account"`
+	Installment uint8              `json:"installment"`
+	DueDate     time.Time          `json:"dueDate"`
+	Value       float64            `json:"value"`
+	CreatedAt   time.Time          `json:"createdAt"`
+	PaidAt      types.NullDateTime `json:"paidAt" swaggertype:"string" format:"date-time"`
 }
 
 func (i *Invoice) Prepare() error {
@@ -28,7 +28,7 @@ func (i *Invoice) Prepare() error {
 }
 
 func (i *Invoice) validate() error {
-	if i.Account.ID == uuid.Nil {
+	if i.Account.ID == uuid.Nil() {
 		return fmt.Errorf("campo %s é requerido", "conta")
 	}
 
@@ -48,7 +48,7 @@ func (i *Invoice) validate() error {
 }
 
 func (i *Invoice) format() {
-	if i.ID == uuid.Nil {
+	if i.ID == uuid.Nil() {
 		i.ID = uuid.New()
 	}
 

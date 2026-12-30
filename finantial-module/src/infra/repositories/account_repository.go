@@ -3,10 +3,10 @@ package repositories
 
 import (
 	"context"
+	"uuid"
 
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/finantial-module/src/domain/models"
 	"github.com/colibriproject-dev/colibri-sdk-go/pkg/database/sqlDB"
-	"github.com/google/uuid"
 )
 
 type AccountRepository interface {

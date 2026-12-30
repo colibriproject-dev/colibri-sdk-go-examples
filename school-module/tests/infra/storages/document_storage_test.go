@@ -4,10 +4,10 @@ import (
 	"mime/multipart"
 	"os"
 	"testing"
+	"uuid"
 
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/infra/storages"
 	"github.com/colibriproject-dev/colibri-sdk-go/pkg/base/test"
-	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 )
 

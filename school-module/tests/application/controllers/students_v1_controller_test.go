@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"testing"
 	"time"
+	"uuid"
 
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/application/controllers"
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/domain/exceptions"
@@ -13,7 +14,6 @@ import (
 	usecasesmock "github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/domain/usecases/mock"
 	"github.com/colibriproject-dev/colibri-sdk-go/pkg/base/types"
 	"github.com/colibriproject-dev/colibri-sdk-go/pkg/web/restserver"
-	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 	"go.uber.org/mock/gomock"
 )
