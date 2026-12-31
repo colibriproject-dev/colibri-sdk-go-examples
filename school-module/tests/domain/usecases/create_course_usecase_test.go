@@ -9,6 +9,7 @@ import (
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/domain/exceptions"
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/domain/models"
 	"github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/domain/usecases"
+	producersmock "github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/infra/producers/mock"
 	repositoriesmock "github.com/colibriproject-dev/colibri-sdk-go-examples/school-module/src/infra/repositories/mock"
 	"github.com/stretchr/testify/assert"
 	"go.uber.org/mock/gomock"
@@ -25,7 +26,10 @@ func TestCreateCourseUsecase(t *testing.T) {
 func TestCreateCourseUsecase_Execute(t *testing.T) {
 	controller := gomock.NewController(t)
 	mockCoursesRepository := repositoriesmock.NewMockICoursesRepository(controller)
-	usecase := usecases.CreateCourseUsecase{CourseRepository: mockCoursesRepository}
+	mockCourseCreatedProducer := producersmock.NewMockICourseCreatedProducer(controller)
+	usecase := usecases.NewCreateCourseUsecase()
+	usecase.CourseRepository = mockCoursesRepository
+	usecase.CourseCreatedProducer = mockCourseCreatedProducer
 	defer controller.Finish()
 
 	model := &models.CourseCreate{
@@ -75,6 +79,7 @@ func TestCreateCourseUsecase_Execute(t *testing.T) {
 		}
 		mockCoursesRepository.EXPECT().ExistsByName(ctx, model.Name).Return(&notExists, nil).MaxTimes(1)
 		mockCoursesRepository.EXPECT().Insert(ctx, model).Return(expected, nil)
+		mockCourseCreatedProducer.EXPECT().Send(ctx, expected).Return(nil)
 
 		result, err := usecase.Execute(ctx, model)
 

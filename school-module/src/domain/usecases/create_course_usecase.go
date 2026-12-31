@@ -23,20 +23,20 @@ type ICreateCourseUsecase interface {
 }
 
 type CreateCourseUsecase struct {
-	CourseRepository repositories.ICoursesRepository
-	createdProducer  producers.ICourseCreatedProducer
-	counterSuccess   colibrimonitoringbase.Counter
-	counterErr       colibrimonitoringbase.Counter
+	CourseRepository      repositories.ICoursesRepository
+	CourseCreatedProducer producers.ICourseCreatedProducer
+	counterSuccess        colibrimonitoringbase.Counter
+	counterErr            colibrimonitoringbase.Counter
 }
 
 func NewCreateCourseUsecase() *CreateCourseUsecase {
 	c := monitoring.Counter("school.course.creation.success", "Contador de criação de cursos com sucesso", "1")
 	cErr := monitoring.Counter("school.course.creation.error", "Contador de criação de cursos com erro", "1")
 	return &CreateCourseUsecase{
-		CourseRepository: repositories.NewCoursesDBRepository(),
-		createdProducer:  producers.NewCourseCreatedProducer(),
-		counterSuccess:   c,
-		counterErr:       cErr,
+		CourseRepository:      repositories.NewCoursesDBRepository(),
+		CourseCreatedProducer: producers.NewCourseCreatedProducer(),
+		counterSuccess:        c,
+		counterErr:            cErr,
 	}
 }
 
@@ -89,7 +89,7 @@ func (u *CreateCourseUsecase) insertCourse(ctx context.Context, model *models.Co
 		AddParam("model", result).
 		Msg("course created")
 
-	if err := u.createdProducer.Send(ctx, result); err != nil {
+	if err := u.CourseCreatedProducer.Send(ctx, result); err != nil {
 		logging.Error(ctx).
 			Err(err).
 			AddParam("step", "CourseCreatedProducer.Send").
