@@ -2,6 +2,8 @@ package usecases
 
 import (
 	"errors"
+	"net/http"
+	"net/http/httptest"
 	"testing"
 	"time"
 	"uuid"
@@ -25,7 +27,15 @@ func TestGetCourseByIdUsecase(t *testing.T) {
 func TestGetCourseByIdUsecase_Execute(t *testing.T) {
 	controller := gomock.NewController(t)
 	mockCoursesRepository := repositoriesmock.NewMockICoursesRepository(controller)
-	usecase := usecases.GetCourseByIdUsecase{CourseRepository: mockCoursesRepository}
+	financialCalls := 0
+	financialModule := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		financialCalls++
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer financialModule.Close()
+	t.Setenv("FINANCIAL_MODULE_BASE_URL", financialModule.URL)
+	usecase := usecases.NewGetCourseByIdUsecase()
+	usecase.CourseRepository = mockCoursesRepository
 	defer controller.Finish()
 
 	id := uuid.New()
@@ -40,7 +50,7 @@ func TestGetCourseByIdUsecase_Execute(t *testing.T) {
 		assert.Nil(t, result)
 	})
 
-	t.Run("Should return ErrCourseNotFound when return nil in FindById", func(t *testing.T) {
+	t.Run("Should return ErrCourseNotFound without calling the financial module when return nil in FindById", func(t *testing.T) {
 		expected := errors.New(exceptions.ErrCourseNotFound)
 		mockCoursesRepository.EXPECT().FindById(ctx, id).Return(nil, nil)
 
@@ -48,6 +58,7 @@ func TestGetCourseByIdUsecase_Execute(t *testing.T) {
 
 		assert.EqualError(t, expected, err.Error())
 		assert.Nil(t, result)
+		assert.Zero(t, financialCalls)
 	})
 
 	t.Run("Should return course", func(t *testing.T) {
@@ -64,5 +75,6 @@ func TestGetCourseByIdUsecase_Execute(t *testing.T) {
 		assert.NoError(t, err)
 		assert.NotNil(t, result)
 		assert.EqualValues(t, expected, result)
+		assert.Equal(t, 1, financialCalls)
 	})
 }

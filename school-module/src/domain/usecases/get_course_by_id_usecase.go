@@ -55,6 +55,10 @@ func (u *GetCourseByIdUsecase) Execute(ctx context.Context, id uuid.UUID) (*mode
 		return nil, errors.New(exceptions.ErrOnFindCourseById)
 	}
 
+	if result == nil {
+		return nil, errors.New(exceptions.ErrCourseNotFound)
+	}
+
 	u.methodA(ctx)
 
 	logging.Info(ctx).
@@ -70,10 +74,6 @@ func (u *GetCourseByIdUsecase) Execute(ctx context.Context, id uuid.UUID) (*mode
 
 	if response.StatusCode() != http.StatusOK {
 		return nil, response.Error()
-	}
-
-	if result == nil {
-		return nil, errors.New(exceptions.ErrCourseNotFound)
 	}
 
 	logging.Info(ctx).

@@ -119,6 +119,7 @@ fim, imprime um resumo por rota e status. Veja `python3 scripts/traffic.py --hel
 #### ☁️ LocalStack Web UI
 - **URL**: http://localhost:3000
 - **Descrição**: Interface web para gerenciar serviços AWS simulados
+- **Filas**: cada fila tem uma DLQ `<NOME>_DLQ`, que recebe a mensagem depois de 5 entregas
 
 ### Bancos de Dados
 - **PostgreSQL**: `localhost:5432`
